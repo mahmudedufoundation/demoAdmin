@@ -5,10 +5,7 @@ import bcrypt from 'bcryptjs';
 import { createSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 
-const insforge = createClient({
-  baseUrl: process.env.NEXT_PUBLIC_INSFORGE_BASE_URL || '',
-  anonKey: process.env.NEXT_PUBLIC_INSFORGE_ANON_KEY || '',
-});
+import { insforge } from '@/lib/insforge';
 
 export async function loginAdmin(prevState: any, formData: FormData) {
   const email = formData.get('email') as string;
