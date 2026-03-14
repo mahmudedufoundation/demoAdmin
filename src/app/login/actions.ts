@@ -1,6 +1,6 @@
 'use server';
 
-import { createClient } from '@insforge/sdk';
+
 import bcrypt from 'bcryptjs';
 import { createSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
