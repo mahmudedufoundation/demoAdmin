@@ -27,7 +27,9 @@ export async function loginAdmin(prevState: any, formData: FormData) {
 
   if (error) {
     console.error('Login DB Error:', error);
-    return { error: 'An error occurred during authentication' };
+    return { 
+      error: `Connection Error: ${error.message || JSON.stringify(error)}. Please verify your Vercel Environment Variables.` 
+    };
   }
 
   const user = users?.[0];
